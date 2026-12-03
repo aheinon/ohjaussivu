@@ -8,6 +8,8 @@
 <script>
   // Liitä tähän kuvaajan gallerian linkki lainausmerkkien väliin, kun se on tiedossa:
   var KOHDE = "www.seiska.fi";
+  KOHDE = KOHDE.trim();
+  if (KOHDE && !/^https?:\/\//i.test(KOHDE)) KOHDE = "https://" + KOHDE; // lisää https:// jos puuttuu
   if (KOHDE) location.replace(KOHDE);
 </script>
 <style>
