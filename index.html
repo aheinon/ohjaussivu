@@ -72,6 +72,22 @@
     });
     avaa.addEventListener("click", function () { kopioi(); });
   }
+
+  // ===== Kävijälaskuri (abacus.jasoncameron.dev, ei tiliä) =====
+  // Katso luvut selaimella:
+  //   käynnit:          https://abacus.jasoncameron.dev/get/aheinon-ohjaussivu/kaynnit
+  //   eri kävijät:      https://abacus.jasoncameron.dev/get/aheinon-ohjaussivu/kavijat
+  //   gallerian avaukset: https://abacus.jasoncameron.dev/get/aheinon-ohjaussivu/avaukset
+  (function () {
+    var API = "https://abacus.jasoncameron.dev/hit/aheinon-ohjaussivu/";
+    function laske(avain) { try { fetch(API + avain, { keepalive: true }).catch(function(){}); } catch (e) {} }
+    laske("kaynnit");
+    try {
+      if (!localStorage.getItem("ohjaussivu-kavija")) { localStorage.setItem("ohjaussivu-kavija", "1"); laske("kavijat"); }
+    } catch (e) {}
+    var a = document.getElementById("avaa");
+    if (a) a.addEventListener("click", function () { laske("avaukset"); });
+  })();
 </script>
 </body>
 </html>
