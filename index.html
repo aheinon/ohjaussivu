@@ -5,25 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Hääkuvat</title>
-<script>
-  // Liitä tähän kuvaajan gallerian linkki lainausmerkkien väliin, kun se on tiedossa:
-  var KOHDE = "https://piritaaho.kuvat.fi/kuvat/Tilaukset/2026/Juhlat/";
-  KOHDE = KOHDE.trim();
-  if (KOHDE && !/^https?:\/\//i.test(KOHDE)) KOHDE = "https://" + KOHDE; // lisää https:// jos puuttuu
-  if (KOHDE) location.replace(KOHDE);
-</script>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
        background:#F7F3EA;color:#1E3B2F;font-family:Georgia,"Times New Roman",serif;text-align:center}
-  main{padding:2em 1.5em;max-width:32em}
-  h1{font-weight:normal;font-size:2.2em;margin:0 0 .4em}
-  p{font-family:system-ui,sans-serif;font-size:1.05em;line-height:1.5;color:#3B4A42;margin:0}
+  main{padding:2em 1.5em;max-width:28em;width:100%;box-sizing:border-box}
+  h1{font-weight:normal;font-size:2.4em;margin:0 0 .3em}
+  p{font-family:system-ui,sans-serif;font-size:1.05em;line-height:1.5;color:#3B4A42;margin:0 0 1.2em}
+  .sala{display:flex;align-items:center;justify-content:center;gap:.6em;flex-wrap:wrap;margin:0 0 1.6em}
+  .sala code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5em;letter-spacing:.05em;
+       background:#fff;border:1px solid #D9CFB8;border-radius:8px;padding:.35em .7em;color:#1E3B2F;user-select:all}
+  button,.avaa{font-family:system-ui,sans-serif;font-size:1em;border-radius:8px;cursor:pointer;min-height:44px}
+  button{background:#fff;border:1px solid #1E3B2F;color:#1E3B2F;padding:.5em 1em}
+  .avaa{display:inline-flex;align-items:center;justify-content:center;background:#1E3B2F;color:#F7F3EA;text-decoration:none;padding:.8em 1.6em;font-size:1.1em}
+  .avaa:hover{background:#0F241B}
+  .pieni{font-size:.9em;color:#4A5A52;margin-top:1.6em}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <h1>Hääkuvat tulossa pian</h1>
-  <p>Kiitos kärsivällisyydestä – kuvat ilmestyvät tähän osoitteeseen pian.<br>Hyvää joulua!</p>
+  <h1>Hääkuvat</h1>
+
+  <div id="valmis" hidden>
+    <p>Kiitos, että olitte mukana! Galleria on suojattu salasanalla:</p>
+    <div class="sala" id="salaRivi">
+      <code id="salasana"></code>
+      <button type="button" id="kopioi">Kopioi</button>
+    </div>
+    <a class="avaa" id="avaa" href="#">Avaa galleria</a>
+    <p class="pieni">Painike kopioi salasanan valmiiksi – liitä se gallerian salasanakenttään.<br>Lataathan suosikkikuvasi itsellesi.</p>
+  </div>
+
+  <div id="tulossa">
+    <p>Kiitos kärsivällisyydestä – kuvat ilmestyvät tähän osoitteeseen pian.</p>
+  </div>
 </main>
+
+<script>
+  // ===== MUOKKAA NÄITÄ KAHTA RIVIÄ =====
+  var KOHDE    = "https://piritaaho.kuvat.fi/kuvat/Tilaukset/2026/Juhlat/";   // gallerian linkki
+  var SALASANA = "";            // gallerian salasana
+  // ======================================
+
+  KOHDE = KOHDE.trim();
+  if (KOHDE && !/^https?:\/\//i.test(KOHDE)) KOHDE = "https://" + KOHDE;
+
+  if (KOHDE) {
+    document.getElementById("tulossa").hidden = true;
+    document.getElementById("valmis").hidden = false;
+    var avaa = document.getElementById("avaa");
+    avaa.href = KOHDE;
+
+    if (SALASANA) {
+      document.getElementById("salasana").textContent = SALASANA;
+    } else {
+      document.getElementById("salaRivi").hidden = true;
+    }
+
+    function kopioi() {
+      if (!SALASANA) return Promise.resolve();
+      try { return navigator.clipboard.writeText(SALASANA); } catch (e) { return Promise.resolve(); }
+    }
+    document.getElementById("kopioi").addEventListener("click", function () {
+      var b = this;
+      kopioi().then(function () { b.textContent = "Kopioitu ✓"; setTimeout(function(){ b.textContent = "Kopioi"; }, 2000); });
+    });
+    avaa.addEventListener("click", function () { kopioi(); });
+  }
+</script>
 </body>
 </html>
